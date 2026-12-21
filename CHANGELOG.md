@@ -8,6 +8,13 @@ derived from [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.
 
 ## [Unreleased]
 
+### Changed
+
+- Show recovery guidance for error toasts without a diagnostics object, with conservative write retry advice and linked details controls (#805).
+- Keep panel headings, layout selectors and keyboard controls usable on narrow screens (#807).
+- Explain signing, on-chain inclusion, verification, and reversal in the freeze confirmation, showing the full guard id (#806).
+- Show a compact placeholder during header hydration and identify when no panel is polling, preserving the header slot and reduced-motion behavior (#804).
+
 ### Features
 
 - **a11y**: row action menu, date-range picker, route landmarks and fleet phone states ([#572](https://github.com/Stellar-Agent-Guard/stellar-agent-guard-dashboard/issues/572)) (`7f6a7a3`)

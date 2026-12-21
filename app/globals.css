@@ -2355,3 +2355,70 @@ code {
 .skip-link:focus {
   top: 8px;
 }
+
+/* Dashboard controls stay reachable within narrow panels (#807). */
+.dashboard-grid,
+.dashboard-grid > .panel,
+.dashboard-panel-heading,
+.dashboard-panel-body {
+  min-width: 0;
+  max-width: 100%;
+}
+.dashboard-panel-heading {
+  flex: 1 1 12rem;
+}
+.dashboard-grid > .panel h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dashboard-panel-controls {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.dashboard-panel-body {
+  overflow-wrap: anywhere;
+}
+.dashboard-panel-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.dashboard-layout-selection {
+  min-width: 0;
+  max-width: 100%;
+}
+.dashboard-layout-select {
+  min-width: 0;
+  width: 180px;
+  max-width: 100%;
+}
+.refresh-placeholder {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.refresh-placeholder .skeleton {
+  flex: 0 0 auto;
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .dashboard-panel-header {
+    align-items: flex-start;
+  }
+  .dashboard-panel-heading {
+    flex-basis: 100%;
+  }
+  .dashboard-panel-controls {
+    width: 100%;
+  }
+  .dashboard-panel-controls button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .dashboard-layout-selection {
+    flex: 1 1 100%;
+  }
+  .dashboard-layout-select {
+    flex: 1 1 0;
+  }
+}

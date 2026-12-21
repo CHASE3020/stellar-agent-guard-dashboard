@@ -113,6 +113,7 @@ test("the same guard added in both tabs is registered once", async ({ context })
   for (const tab of [tabA, tabB]) {
     tab.setDefaultTimeout(15_000);
     await tab.goto("/fleet", { timeout: 90_000 });
+    await expect(tab.getByLabel("Guard contract address")).toBeVisible();
   }
   await addGuard(tabA, GUARD_X);
   await expect(row(tabB, GUARD_X)).toBeVisible({ timeout: 4_000 });

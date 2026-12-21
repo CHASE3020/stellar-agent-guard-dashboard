@@ -183,7 +183,7 @@ export function DashboardGrid({ panels }: { panels: GridPanel[] }) {
   if (layout === null) {
     // First paint: the default order, no interaction, so hydration matches.
     return (
-      <div>
+      <div className="dashboard-grid">
         {panels.map((panel) => (
           <section key={panel.id} className="panel" aria-labelledby={PANEL_TITLE_ID(panel.id)}>
             <h2 style={{ margin: 0 }} id={PANEL_TITLE_ID(panel.id)}>
@@ -302,7 +302,7 @@ export function DashboardGrid({ panels }: { panels: GridPanel[] }) {
   };
 
   return (
-    <div>
+    <div className="dashboard-grid">
       {saveWarning !== null && (
         <div role="alert" className="tiny" data-testid="layout-save-warning">
           {saveWarning}
@@ -322,13 +322,13 @@ export function DashboardGrid({ panels }: { panels: GridPanel[] }) {
             onDrop={() => dropOn(placement.id)}
           >
             <div
-              className="row"
+              className="row dashboard-panel-header"
               style={{
                 justifyContent: "space-between",
                 marginBottom: placement.collapsed ? 0 : 8,
               }}
             >
-              <div className="row" style={{ gap: 6 }}>
+              <div className="row dashboard-panel-heading" style={{ gap: 6 }}>
                 <button
                   type="button"
                   className="secondary"
@@ -346,7 +346,7 @@ export function DashboardGrid({ panels }: { panels: GridPanel[] }) {
                   {panel.title}
                 </h2>
               </div>
-              <div className="row" style={{ gap: 6 }}>
+              <div className="row dashboard-panel-controls" style={{ gap: 6 }}>
                 <button
                   type="button"
                   className="secondary"
@@ -381,7 +381,9 @@ export function DashboardGrid({ panels }: { panels: GridPanel[] }) {
               </div>
             </div>
             {placement.collapsed ? null : (
-              <div id={`panel-body-${placement.id}`}>{panel.content}</div>
+              <div className="dashboard-panel-body" id={`panel-body-${placement.id}`}>
+                {panel.content}
+              </div>
             )}
           </section>
         );
@@ -431,12 +433,12 @@ function LayoutToolbar({
 
   return (
     <div
-      className="row"
+      className="row dashboard-layout-toolbar"
       style={{ justifyContent: "flex-end", gap: 8, flexWrap: "wrap", marginTop: 16 }}
       data-testid="layout-toolbar"
     >
       {namedLayouts.length > 0 && (
-        <div className="row" style={{ gap: 6, alignItems: "center" }}>
+        <div className="row dashboard-layout-selection" style={{ gap: 6, alignItems: "center" }}>
           <label style={{ fontSize: 12, color: "var(--muted)" }} htmlFor="layout-select">
             Layout:
           </label>
@@ -444,7 +446,8 @@ function LayoutToolbar({
             id="layout-select"
             value={activeLayoutName ?? ""}
             onChange={(event) => onSelectLayout(event.target.value)}
-            style={{ minWidth: 180, padding: "4px 8px" }}
+            className="dashboard-layout-select"
+            style={{ padding: "4px 8px" }}
           >
             <option value="">— Default —</option>
             {namedLayouts.map((namedLayout) => (
