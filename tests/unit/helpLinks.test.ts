@@ -1,11 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import {
-  DOCS_BASE,
-  HELP_DOCS,
-  helpHref,
-  type HelpDoc,
-} from "../../lib/guard/helpLinks.ts";
+import { DOCS_BASE, HELP_DOCS, helpHref, type HelpDoc } from "../../lib/guard/helpLinks.ts";
 
 const BASE = "https://github.com/Stellar-Agent-Guard/stellar-agent-guard-dashboard/blob/main";
 
@@ -57,12 +52,7 @@ test("helpHref anchor is appended verbatim without encoding", () => {
 });
 
 test("HelpDoc type covers every key of HELP_DOCS", () => {
-  const allDocs: HelpDoc[] = [
-    "keyboard",
-    "overview",
-    "enforcementScope",
-    "incidentRunbook",
-  ];
+  const allDocs: HelpDoc[] = ["keyboard", "overview", "enforcementScope", "incidentRunbook"];
   for (const doc of allDocs) {
     assert.ok(doc in HELP_DOCS, `${doc} should be a valid HelpDoc key`);
   }

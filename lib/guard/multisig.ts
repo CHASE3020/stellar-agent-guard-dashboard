@@ -179,9 +179,10 @@ function validThresholds(thresholds: MultisigThresholds | null): thresholds is M
  * Collect the set of signer keys that signed the envelope, counting each key
  * once, and listing any keys whose signature appears more than once.
  */
-function collectSignedKeys(
-  signatures: readonly EnvelopeSignature[],
-): { signedKeys: Set<string>; duplicateSignatures: string[] } {
+function collectSignedKeys(signatures: readonly EnvelopeSignature[]): {
+  signedKeys: Set<string>;
+  duplicateSignatures: string[];
+} {
   const signedKeys = new Set<string>();
   const duplicateSignatures: string[] = [];
   for (const signature of signatures) {
@@ -241,9 +242,7 @@ function validateSignerData(
     reasons.push("The account signer list contains duplicate signer keys.");
   }
   if (!signatureDataComplete) {
-    reasons.push(
-      "Envelope signature hints do not uniquely identify the account signers.",
-    );
+    reasons.push("Envelope signature hints do not uniquely identify the account signers.");
   }
   if (!validThresholds(thresholds)) {
     reasons.push("One or more account thresholds are missing or invalid.");
@@ -304,8 +303,7 @@ function buildSignerStatuses(
   collectedWeight: number,
   evaluationStatus: MultisigEvaluationStatus,
 ): SignerStatus[] {
-  const shortfall =
-    requiredWeight === null ? null : Math.max(0, requiredWeight - collectedWeight);
+  const shortfall = requiredWeight === null ? null : Math.max(0, requiredWeight - collectedWeight);
   return accountSigners.map((signer) => {
     const signed = signedKeys.has(signer.key);
     const base = {
@@ -391,9 +389,7 @@ export function evaluateApprovalState(params: {
   const { signedKeys, duplicateSignatures } = collectSignedKeys(signatures);
   const collectedWeight = computeCollectedWeight(accountSigners, signedKeys);
 
-  const unattributable = accountSigners.filter(
-    (signer) => signer.weight > 0 && !isEd25519(signer),
-  );
+  const unattributable = accountSigners.filter((signer) => signer.weight > 0 && !isEd25519(signer));
   const incompleteReasons = validateSignerData(
     accountSigners,
     [...(params.incompleteReasons ?? [])],
